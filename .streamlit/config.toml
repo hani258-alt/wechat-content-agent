@@ -1,0 +1,77 @@
+[theme]
+# ========================================
+# AI公众号运营Agent - 主题配置
+# 基于Impeccable Design Language
+# ========================================
+
+# ========================================
+# 颜色系统
+# ========================================
+# 主色调 - 深蓝色系，专业且现代
+primaryColor = "#2563EB"
+
+# 背景色 - 柔和的灰白色
+backgroundColor = "#F8FAFC"
+
+# 次要背景色 - 纯白色，用于卡片和容器
+secondaryBackgroundColor = "#FFFFFF"
+
+# 文本颜色 - 深灰色，确保可读性
+textColor = "#1E293B"
+
+# 链接颜色 - 与主色调一致
+linkColor = "#2563EB"
+
+# 链接下划线
+linkUnderline = true
+
+# 代码文本颜色 - 深粉色
+codeTextColor = "#DB2777"
+
+# 代码背景色 - 浅灰色
+codeBackgroundColor = "#F1F5F9"
+
+# ========================================
+# 边框和圆角
+# ========================================
+# 边框颜色 - 浅灰色
+borderColor = "#E2E8F0"
+
+# 数据框边框颜色
+dataframeBorderColor = "#CBD5E1"
+
+# 显示组件边框
+showWidgetBorder = true
+
+# 基础圆角 - 适中的圆角
+baseRadius = "0.5rem"
+
+# 按钮圆角 - 稍大的圆角
+buttonRadius = "0.625rem"
+
+# ========================================
+# 字体系统
+# ========================================
+# 基础字体 - 使用系统字体，避免Inter单一化
+font = "sans serif"
+
+# 标题字体
+headingFont = "sans serif"
+
+# 代码字体
+codeFont = "monospace"
+
+# 基础字号 - 16px，确保可读性
+baseFontSize = "16px"
+
+# 基础字重
+baseFontWeight = 400
+
+# 代码字号
+codeFontSize = "14px"
+
+# ========================================
+# 其他配置
+# ========================================
+# 启用暗色模式切换
+base = "light"

@@ -1,0 +1,354 @@
+/* ========================================
+   AI公众号运营Agent - 自定义样式
+   基于Impeccable Design Language
+   ======================================== */
+
+/* ========================================
+   全局样式
+   ======================================== */
+.stApp {
+    background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+}
+
+/* ========================================
+   标题样式
+   ======================================== */
+h1 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    color: #1E293B;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 600;
+    color: #334155;
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* ========================================
+   按钮样式
+   ======================================== */
+.stButton > button {
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    color: white;
+    border: none;
+    border-radius: 0.625rem;
+    padding: 0.625rem 1.25rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.1);
+}
+
+.stButton > button:hover {
+    background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+    box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2);
+    transform: translateY(-1px);
+}
+
+.stButton > button:active {
+    transform: translateY(0);
+}
+
+/* ========================================
+   输入框样式
+   ======================================== */
+.stTextInput > div > div > input,
+.stTextArea > div > div > textarea,
+.stSelectbox > div > div > select {
+    border: 2px solid #E2E8F0;
+    border-radius: 0.5rem;
+    padding: 0.625rem;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.stTextInput > div > div > input:focus,
+.stTextArea > div > div > textarea:focus,
+.stSelectbox > div > div > select:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    outline: none;
+}
+
+/* ========================================
+   卡片样式
+   ======================================== */
+.metric-card {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #E2E8F0;
+    transition: all 0.2s ease;
+}
+
+.metric-card:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   侧边栏样式
+   ======================================== */
+.css-1d391kg {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    border-right: 1px solid #E2E8F0;
+}
+
+/* ========================================
+   Radio按钮样式优化 - 增大点击区域
+   ======================================== */
+.stRadio [role="radiogroup"] {
+    gap: 0.75rem;
+}
+
+.stRadio [role="radio"] {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.stRadio [role="radio"]:hover {
+    background: #F1F5F9;
+}
+
+.stRadio [role="radio"] > label {
+    cursor: pointer;
+    width: 100%;
+    padding: 0.25rem 0;
+}
+
+.stRadio [role="radio"] > div:first-child {
+    padding: 0.5rem;
+}
+
+/* 增大radio按钮本身的点击区域 */
+.stRadio [type="radio"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    cursor: pointer;
+}
+
+/* 确保整个导航项都可点击 */
+.css-16u8z0w {
+    padding: 0.5rem 0;
+}
+
+.css-16u8z0w:hover {
+    background: transparent !important;
+}
+
+/* ========================================
+   进度条样式
+   ======================================== */
+.stProgress > div > div > div > div {
+    background: linear-gradient(90deg, #2563EB 0%, #3B82F6 100%);
+    border-radius: 0.5rem;
+}
+
+/* ========================================
+   信息框样式
+   ======================================== */
+.stAlert {
+    border-radius: 0.5rem;
+    border-left: 4px solid;
+    padding: 1rem;
+}
+
+.stAlert[data-baseweb="toast"] {
+    border-radius: 0.625rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ========================================
+   标签页样式
+   ======================================== */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 0.5rem;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background: #F1F5F9;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.stTabs [data-baseweb="tab"][aria-selected="true"] {
+    background: #2563EB;
+    color: white;
+}
+
+/* ========================================
+   扩展器样式
+   ======================================== */
+.streamlit-expanderHeader {
+    background: #F8FAFC;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-weight: 500;
+    border: 1px solid #E2E8F0;
+}
+
+.streamlit-expanderContent {
+    background: white;
+    border-radius: 0 0 0.5rem 0.5rem;
+    padding: 1rem;
+    border: 1px solid #E2E8F0;
+    border-top: none;
+}
+
+/* ========================================
+   列样式
+   ======================================== */
+.column-container {
+    display: flex;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.column {
+    flex: 1;
+    background: white;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #E2E8F0;
+}
+
+/* ========================================
+   工作流步骤样式
+   ======================================== */
+.workflow-step {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    border-left: 4px solid #E2E8F0;
+    transition: all 0.2s ease;
+}
+
+.workflow-step.active {
+    border-left-color: #2563EB;
+    background: #EFF6FF;
+}
+
+.workflow-step.completed {
+    border-left-color: #10B981;
+    background: #ECFDF5;
+}
+
+.workflow-step.failed {
+    border-left-color: #EF4444;
+    background: #FEF2F2;
+}
+
+/* ========================================
+   思考链样式
+   ======================================== */
+.thought-chain {
+    background: #F8FAFC;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    border: 1px solid #E2E8F0;
+}
+
+.thought-item {
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    background: white;
+    border-radius: 0.375rem;
+    border-left: 3px solid #2563EB;
+}
+
+/* ========================================
+   文章预览样式
+   ======================================== */
+.article-preview {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #E2E8F0;
+    line-height: 1.8;
+}
+
+.article-preview h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #1E293B;
+}
+
+.article-preview h2 {
+    font-size: 1.5rem;
+    margin: 1.5rem 0 0.75rem;
+    color: #334155;
+}
+
+.article-preview p {
+    margin-bottom: 1rem;
+    color: #475569;
+}
+
+/* ========================================
+   响应式设计
+   ======================================== */
+@media (max-width: 768px) {
+    .column-container {
+        flex-direction: column;
+    }
+    
+    .metric-card {
+        padding: 1rem;
+    }
+    
+    .article-preview {
+        padding: 1rem;
+    }
+}
+
+/* ========================================
+   动画效果
+   ======================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* ========================================
+   加载动画
+   ======================================== */
+.spinner {
+    border: 3px solid #F3F4F6;
+    border-top: 3px solid #2563EB;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

@@ -1,0 +1,48 @@
+# ========================================
+# AI公众号运营Agent - Docker Compose配置
+# ========================================
+
+services:
+  # 主应用服务
+  ai-wechat-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-wechat-agent
+    ports:
+      - "8501:8501"
+    environment:
+      # OpenAI API配置
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_API_BASE=${OPENAI_API_BASE:-https://api.openai.com/v1}
+      - OPENAI_MODEL_NAME=${OPENAI_MODEL_NAME:-gpt-4}
+      
+      # 数据库配置
+      - DATABASE_URL=${DATABASE_URL:-sqlite:///./data/database.db}
+      
+      # 应用配置
+      - APP_NAME=${APP_NAME:-AI公众号运营Agent}
+      - APP_VERSION=${APP_VERSION:-1.0.0}
+      - DEBUG=${DEBUG:-False}
+      
+      # 日志配置
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - LOG_FILE=${LOG_FILE:-./data/logs/app.log}
+      
+      # Agent配置
+      - MAX_REVISION_COUNT=${MAX_REVISION_COUNT:-3}
+      - DEFAULT_CONTENT_STYLE=${DEFAULT_CONTENT_STYLE:-轻松活泼}
+      - DEFAULT_TARGET_AUDIENCE=${DEFAULT_TARGET_AUDIENCE:-大学生群体}
+    volumes:
+      # 数据持久化
+      - ./data:/app/data
+      # 日志持久化
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - agent-network
+
+# 网络配置
+networks:
+  agent-network:
+    driver: bridge
