@@ -177,17 +177,18 @@ class ManagerAgent(BaseAgent):
             raise ValueError(error_msg)
 
         # 生成摘要
+        content_channel = state.get("content_channel", "微信公众号")
         try:
-            summary = self._generate_summary(title, content)
+            summary = self._generate_summary(title, content, content_channel)
         except Exception as e:
             error_msg = f"摘要生成失败: {str(e)}"
             logger.error(error_msg)
             raise ValueError(error_msg)
         state["summary"] = summary
 
-        # 生成封面文案
+        # 生成封面/首图文案
         try:
-            cover_text = self._generate_cover_text(title, summary)
+            cover_text = self._generate_cover_text(title, summary, content_channel)
         except Exception as e:
             error_msg = f"封面文案生成失败: {str(e)}"
             logger.error(error_msg)
@@ -201,19 +202,20 @@ class ManagerAgent(BaseAgent):
         logger.info(f"{self.agent_name} 最终内容生成完成")
         return state
 
-    def _generate_summary(self, title: str, content: str) -> str:
+    def _generate_summary(self, title: str, content: str, content_channel: str = "微信公众号") -> str:
         """
         生成文章摘要
 
         Args:
             title: 文章标题
             content: 文章内容
+            content_channel: 发布渠道
 
         Returns:
             str: 摘要内容
         """
         prompt = f"""
-请为以下文章生成一个简短的摘要（不超过100字）：
+请为以下珠宝电商内容生成一个简短的摘要（不超过100字），适配{content_channel}渠道：
 
 标题: {title}
 
@@ -228,29 +230,39 @@ class ManagerAgent(BaseAgent):
             logger.error(f"摘要生成失败: {str(e)}")
             return ""
 
-    def _generate_cover_text(self, title: str, summary: str) -> str:
+    def _generate_cover_text(self, title: str, summary: str, content_channel: str = "微信公众号") -> str:
         """
-        生成封面文案
+        生成封面/首图文案
 
         Args:
             title: 文章标题
             summary: 文章摘要
+            content_channel: 发布渠道
 
         Returns:
-            str: 封面文案
+            str: 封面/首图文案
         """
+        channel_requirements = {
+            "微信公众号": "适合公众号封面的文案，简洁有力，不超过20字",
+            "小红书": "适合小红书首图或封面的吸睛文案，可带情绪共鸣，不超过25字",
+            "电商详情页": "适合电商主图或详情页首屏的卖点文案，突出品类与核心卖点，不超过30字",
+            "朋友圈/社群": "适合朋友圈或社群传播的短文案，亲切有感染力，不超过20字",
+        }
+        requirement = channel_requirements.get(content_channel, channel_requirements["微信公众号"])
+
         prompt = f"""
-请为以下文章生成适合公众号封面的文案：
+请为以下珠宝电商内容生成{requirement}：
 
 标题: {title}
 摘要: {summary}
+发布渠道: {content_channel}
 
 要求：
 1. 简洁有力，吸引眼球
-2. 符合公众号风格
-3. 不超过20字
+2. 符合{content_channel}的传播风格
+3. 避免广告法绝对化用语
 
-输出格式：直接输出封面文案
+输出格式：直接输出文案内容
 """
 
         try:

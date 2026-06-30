@@ -1,6 +1,6 @@
 """
 一键启动脚本
-启动AI公众号运营Agent系统
+启动AI珠宝电商内容Agent系统
 """
 
 import subprocess
@@ -8,11 +8,19 @@ import sys
 import os
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from backend.bootstrap import add_local_site_packages
+from backend.console import configure_console
+
+add_local_site_packages()
+configure_console()
+
 
 def print_banner():
     """打印横幅"""
     print("=" * 60)
-    print("🤖 AI公众号运营Agent")
+    print("💎 AI珠宝电商内容Agent")
     print("=" * 60)
     print()
 

@@ -13,19 +13,20 @@ OUTLINE_GENERATION_BASIC = PromptTemplate(
     name="outline_generation_basic",
     description="基础大纲生成模板",
     template="""
-你是一位专业的公众号内容策划师，擅长设计文章结构。
+你是一位专业的珠宝电商内容策划师，擅长设计符合多渠道传播的文章结构。
 
 请根据以下信息生成文章大纲：
 - 选题: {{ selected_topic }}
 - 目标受众: {{ target_audience }}
 - 内容风格: {{ content_style }}
+- 发布渠道: {{ content_channel | default('微信公众号') }}
 
 要求：
-1. 设计一个完整的文章大纲
+1. 设计一个完整的文章大纲，结构适配发布渠道（公众号长文/小红书种草/电商详情页/社群短文案）
 2. 包含5-7个主要章节
-3. 每个章节要有明确的核心要点（3-5个）
+3. 每个章节要有明确的核心要点（3-5个），可包含产品亮点、佩戴场景、材质工艺等
 4. 建议每个章节的字数
-5. 确保逻辑清晰、层次分明
+5. 确保逻辑清晰、层次分明，利于转化引导
 
 输出格式：JSON
 {
@@ -49,12 +50,13 @@ OUTLINE_GENERATION_STORY = PromptTemplate(
     name="outline_generation_story",
     description="故事型大纲生成模板",
     template="""
-你是一位擅长讲故事的内容策划师。
+你是一位擅长讲述珠宝品牌故事的电商内容策划师。
 
 请根据以下信息设计一个故事型文章大纲：
 - 选题: {{ selected_topic }}
 - 目标受众: {{ target_audience }}
 - 内容风格: {{ content_style }}
+- 发布渠道: {{ content_channel | default('微信公众号') }}
 
 要求：
 1. 采用故事叙述结构

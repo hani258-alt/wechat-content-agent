@@ -1,4 +1,4 @@
-"""
+﻿"""
 文章历史服务
 提供文章历史的增删改查、搜索、导出等功能
 """
@@ -213,6 +213,7 @@ class ArticleHistoryRepository:
         Returns:
             Dict[str, Any]: 字典数据
         """
+        task = article.task if article.task_id else None
         return {
             "id": article.article_id,
             "task_id": article.task_id,
@@ -222,6 +223,10 @@ class ArticleHistoryRepository:
             "cover_text": article.cover_text,
             "review_result": article.review_result,
             "quality_score": article.quality_score,
+            "status": task.status if task else "completed",
+            "user_goal": task.user_goal if task else "",
+            "target_audience": task.target_audience if task else "",
+            "content_style": task.content_style if task else "",
             "created_at": article.created_at.isoformat() if article.created_at else None,
             "updated_at": article.updated_at.isoformat() if article.updated_at else None
         }
@@ -352,7 +357,7 @@ class ArticleService:
 ## 摘要
 {article['summary']}
 
-## 封面文案
+## 封面/首图文案
 {article['cover_text']}
 
 ---
@@ -365,6 +370,7 @@ class ArticleService:
 **元信息**
 - 运营目标：{article['user_goal']}
 - 目标受众：{article['target_audience']}
+- 发布渠道：{article.get('content_channel', '微信公众号')}
 - 内容风格：{article['content_style']}
 - 审核结果：{article['review_result']}
 - 质量评分：{article['quality_score']}/10
@@ -394,7 +400,7 @@ class ArticleService:
 
 摘要：{article['summary']}
 
-封面文案：{article['cover_text']}
+封面/首图文案：{article['cover_text']}
 
 正文：
 {article['content']}
@@ -402,6 +408,7 @@ class ArticleService:
 {'=' * 50}
 运营目标：{article['user_goal']}
 目标受众：{article['target_audience']}
+发布渠道：{article.get('content_channel', '微信公众号')}
 内容风格：{article['content_style']}
 审核结果：{article['review_result']}
 质量评分：{article['quality_score']}/10

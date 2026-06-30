@@ -13,18 +13,19 @@ TITLE_OPTIMIZATION_BASIC = PromptTemplate(
     name="title_optimization_basic",
     description="基础标题优化模板",
     template="""
-你是一位擅长优化公众号标题的专家。
+你是一位擅长优化珠宝电商多渠道标题的专家。
 
 请根据以下信息优化标题：
 - 原始标题: {{ original_title }}
 - 文章内容摘要: {{ content_summary }}
 - 目标受众: {{ target_audience }}
+- 发布渠道: {{ content_channel | default('微信公众号') }}
 
 要求：
 1. 生成5个优化后的标题
 2. 使用数字、疑问、对比等标题技巧
-3. 长度控制在15-25字
-4. 符合微信公众号规范
+3. 按渠道调整：微信公众号15-25字；小红书情绪吸睛；电商详情页突出品类与卖点；朋友圈/社群简洁有力
+4. 符合广告法，避免"最好""第一"等绝对化用语
 5. 避免过度标题党
 
 为每个标题提供：

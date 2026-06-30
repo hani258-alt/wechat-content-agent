@@ -1,5 +1,5 @@
 # ========================================
-# AI公众号运营Agent - Docker Compose配置
+# AI珠宝电商内容Agent - Docker Compose配置
 # ========================================
 
 services:
@@ -21,7 +21,7 @@ services:
       - DATABASE_URL=${DATABASE_URL:-sqlite:///./data/database.db}
       
       # 应用配置
-      - APP_NAME=${APP_NAME:-AI公众号运营Agent}
+      - APP_NAME=${APP_NAME:-AI珠宝电商内容Agent}
       - APP_VERSION=${APP_VERSION:-1.0.0}
       - DEBUG=${DEBUG:-False}
       
@@ -32,7 +32,7 @@ services:
       # Agent配置
       - MAX_REVISION_COUNT=${MAX_REVISION_COUNT:-3}
       - DEFAULT_CONTENT_STYLE=${DEFAULT_CONTENT_STYLE:-轻松活泼}
-      - DEFAULT_TARGET_AUDIENCE=${DEFAULT_TARGET_AUDIENCE:-大学生群体}
+      - DEFAULT_TARGET_AUDIENCE=${DEFAULT_TARGET_AUDIENCE:-25-40岁轻奢珠宝消费者}
     volumes:
       # 数据持久化
       - ./data:/app/data

@@ -18,37 +18,37 @@ class WorkflowVisualizer:
     NODES = {
         "topic_agent": {
             "name": "🎯 选题生成",
-            "description": "根据运营目标生成选题建议",
+            "description": "根据珠宝电商运营目标生成种草选题",
             "icon": "🎯",
-            "color": "#2563EB"
+            "color": "#1E3A5F"
         },
         "outline_agent": {
             "name": "📋 大纲规划",
-            "description": "根据选题生成文章结构",
+            "description": "规划产品故事与选购指南结构",
             "icon": "📋",
             "color": "#7C3AED"
         },
         "writer_agent": {
             "name": "✍️ 文章写作",
-            "description": "根据大纲生成完整内容",
+            "description": "按渠道风格生成珠宝电商内容",
             "icon": "✍️",
             "color": "#059669"
         },
         "title_agent": {
             "name": "📰 标题优化",
-            "description": "生成吸引人的标题",
+            "description": "生成符合渠道规范的吸睛标题",
             "icon": "📰",
             "color": "#D97706"
         },
         "review_agent": {
             "name": "✅ 内容审核",
-            "description": "审核内容合规性和质量",
+            "description": "审核广告法合规与材质描述准确性",
             "icon": "✅",
             "color": "#DC2626"
         },
         "finalize_agent": {
             "name": "🎉 最终处理",
-            "description": "生成摘要和封面文案",
+            "description": "生成摘要和封面/首图文案",
             "icon": "🎉",
             "color": "#0891B2"
         }
@@ -76,7 +76,7 @@ flowchart TD
         F --> G[📄 完成]
     end
     
-    style A fill:#2563EB,color:#fff,stroke:#1D4ED8
+    style A fill:#1E3A5F,color:#fff,stroke:#152A45
     style B fill:#7C3AED,color:#fff,stroke:#6D28D9
     style C fill:#059669,color:#fff,stroke:#047857
     style D fill:#D97706,color:#fff,stroke:#B45309

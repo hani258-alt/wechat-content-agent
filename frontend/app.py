@@ -1,14 +1,20 @@
-"""
-AI公众号运营Agent - 主应用
+﻿"""
+AI珠宝电商内容Agent - 主应用
 基于Impeccable Design Language的现代化界面
 包含文章历史记录管理功能
 """
 
 import sys
+import json
+import time
 from pathlib import Path
 
 # 添加项目根目录到Python路径
 sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from backend.bootstrap import add_local_site_packages
+
+add_local_site_packages()
 
 import streamlit as st
 import time
@@ -26,12 +32,33 @@ from backend.workflow.visualizer import get_workflow_graph, get_execution_timeli
 # ========================================
 article_service = ArticleService()
 
+CONTENT_CHANNEL_OPTIONS = ["微信公众号", "小红书", "电商详情页", "朋友圈/社群"]
+PAGE_SIZE_OPTIONS = ["10", "20", "50"]
+STATUS_FILTER_OPTIONS = ["全部", "completed", "failed"]
+CONTENT_STYLE_OPTIONS = ["轻松活泼", "专业深度", "故事叙述", "干货教程"]
+
+# #region agent log
+def _debug_log(location: str, message: str, data: dict, hypothesis_id: str) -> None:
+    try:
+        with open("debug-82812b.log", "a", encoding="utf-8") as f:
+            f.write(json.dumps({
+                "sessionId": "82812b",
+                "location": location,
+                "message": message,
+                "data": data,
+                "timestamp": int(time.time() * 1000),
+                "hypothesisId": hypothesis_id,
+            }, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+# #endregion
+
 # ========================================
 # 页面配置
 # ========================================
 st.set_page_config(
     page_title=settings.APP_NAME,
-    page_icon="🤖",
+    page_icon="💎",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -58,10 +85,10 @@ if "initialized" not in st.session_state:
 # 侧边栏导航
 # ========================================
 with st.sidebar:
-    st.markdown("""
+    st.markdown(f"""
     <div style='text-align: center; padding: 1rem 0;'>
-        <h1 style='font-size: 1.5rem; margin: 0;'>🤖</h1>
-        <p style='color: #64748B; margin: 0.5rem 0 0;'>AI公众号运营Agent</p>
+        <h1 style='font-size: 1.5rem; margin: 0;'>💎</h1>
+        <p style='color: #64748B; margin: 0.5rem 0 0;'>{settings.APP_NAME}</p>
     </div>
     """, unsafe_allow_html=True)
     
@@ -71,7 +98,8 @@ with st.sidebar:
     page = st.radio(
         "导航",
         ["🏠 首页", "📝 创建文章", "📚 历史文章", "🔄 工作流", "⚙️ 设置"],
-        label_visibility="collapsed"
+        label_visibility="collapsed",
+        key="sidebar_nav",
     )
     
     st.markdown("---")
@@ -107,11 +135,15 @@ with st.sidebar:
     </div>
     """, unsafe_allow_html=True)
 
+# #region agent log
+_debug_log("app.py:route", "page selected", {"page": page}, "B")
+# #endregion
+
 # ========================================
 # 页面路由
 # ========================================
 if page == "🏠 首页":
-    st.title("🏠 欢迎使用AI公众号运营Agent")
+    st.title(f"🏠 欢迎使用{settings.APP_NAME}")
     
     st.markdown("---")
     
@@ -121,24 +153,24 @@ if page == "🏠 首页":
     with col1:
         st.markdown("""
         <div class='metric-card'>
-            <h3 style='color: #2563EB; margin-top: 0;'>🎯 智能选题</h3>
-            <p style='color: #64748B; margin-bottom: 0;'>根据运营目标自动生成优质选题</p>
+            <h3 style='color: #1E3A5F; margin-top: 0;'>🎯 智能选题</h3>
+            <p style='color: #64748B; margin-bottom: 0;'>根据珠宝电商运营目标生成种草选题与产品故事方向</p>
         </div>
         """, unsafe_allow_html=True)
     
     with col2:
         st.markdown("""
         <div class='metric-card'>
-            <h3 style='color: #2563EB; margin-top: 0;'>✍️ 自动写作</h3>
-            <p style='color: #64748B; margin-bottom: 0;'>多Agent协作生成高质量文章</p>
+            <h3 style='color: #1E3A5F; margin-top: 0;'>✍️ 多渠道写作</h3>
+            <p style='color: #64748B; margin-bottom: 0;'>适配公众号、小红书、电商详情页等多渠道内容</p>
         </div>
         """, unsafe_allow_html=True)
     
     with col3:
         st.markdown("""
         <div class='metric-card'>
-            <h3 style='color: #2563EB; margin-top: 0;'>✅ 内容审核</h3>
-            <p style='color: #64748B; margin-bottom: 0;'>自动检测敏感词和违规内容</p>
+            <h3 style='color: #1E3A5F; margin-top: 0;'>✅ 合规审核</h3>
+            <p style='color: #64748B; margin-bottom: 0;'>检测广告法违规、材质描述准确性与敏感内容</p>
         </div>
         """, unsafe_allow_html=True)
     
@@ -156,7 +188,7 @@ if page == "🏠 首页":
     
     2. **创建文章**
        - 点击左侧"创建文章"
-       - 输入运营目标
+       - 输入运营目标、选择发布渠道
        - 选择目标受众和内容风格
        - 点击"开始生成"
     
@@ -200,28 +232,37 @@ elif page == "📝 创建文章":
         with col1:
             user_goal = st.text_area(
                 "运营目标",
-                placeholder="例如：提升公众号粉丝活跃度、推广AI学习资源...",
+                placeholder="例如：推广春季钻戒系列、提升婚戒定制咨询转化...",
                 height=100,
-                help="描述你希望达到的运营目标"
+                help="描述你希望达到的珠宝电商运营目标"
             )
             
             target_audience = st.text_input(
                 "目标受众",
-                placeholder="例如：大学生群体、职场新人...",
-                help="描述你的目标受众"
+                value=settings.DEFAULT_TARGET_AUDIENCE,
+                placeholder="例如：25-40岁女性、婚庆人群、轻奢消费人群...",
+                help="描述你的目标珠宝消费群体"
             )
         
         with col2:
+            content_channel = st.selectbox(
+                "发布渠道",
+                CONTENT_CHANNEL_OPTIONS,
+                help="选择内容发布的渠道，将影响文案结构与语气",
+                key="create_content_channel",
+            )
+            
             content_style = st.selectbox(
                 "内容风格",
-                ["轻松活泼", "专业深度", "故事叙述", "干货教程"],
-                help="选择文章的内容风格"
+                CONTENT_STYLE_OPTIONS,
+                help="轻松活泼=轻奢种草；专业深度=材质科普；故事叙述=品牌情感；干货教程=选购保养指南",
+                key="create_content_style",
             )
             
             domain = st.text_input(
                 "专业领域（可选）",
-                placeholder="例如：人工智能、编程、职场...",
-                help="如果需要专业深度内容，请填写领域"
+                placeholder="例如：钻石、黄金、珍珠、婚戒定制、轻奢饰品...",
+                help="填写珠宝品类或细分赛道，便于生成更精准的内容"
             )
         
         st.markdown("---")
@@ -243,6 +284,7 @@ elif page == "📝 创建文章":
                         user_goal=user_goal,
                         target_audience=target_audience,
                         content_style=content_style,
+                        content_channel=content_channel,
                         domain=domain
                     )
                     
@@ -303,11 +345,13 @@ elif page == "📝 创建文章":
                         # 显示标题
                         st.subheader(f"📌 {result_state['optimized_title']}")
                         
+                        st.markdown(f"**发布渠道:** {result_state.get('content_channel', '微信公众号')}")
+                        
                         # 显示摘要
                         st.markdown(f"**摘要:** {result_state['summary']}")
                         
-                        # 显示封面文案
-                        st.info(f"📸 封面文案: {result_state['cover_text']}")
+                        # 显示封面/首图文案
+                        st.info(f"📸 封面/首图文案: {result_state['cover_text']}")
                         
                         # 显示文章内容
                         st.markdown("---")
@@ -362,10 +406,27 @@ elif page == "📚 历史文章":
             page_num = st.number_input("页码", min_value=1, value=1, step=1)
         
         with col2:
-            page_size = st.selectbox("每页数量", [10, 20, 50], index=1)
+            # #region agent log
+            _debug_log(
+                "app.py:history_filters",
+                "rendering history selectboxes",
+                {"page_size_options": PAGE_SIZE_OPTIONS, "status_options": STATUS_FILTER_OPTIONS},
+                "A",
+            )
+            # #endregion
+            page_size = int(st.selectbox(
+                "每页数量",
+                PAGE_SIZE_OPTIONS,
+                index=1,
+                key="history_page_size",
+            ))
         
         with col3:
-            status_filter = st.selectbox("状态", ["全部", "completed", "failed"])
+            status_filter = st.selectbox(
+                "状态",
+                STATUS_FILTER_OPTIONS,
+                key="history_status_filter",
+            )
         
         # 从数据库获取文章列表
         try:
@@ -389,7 +450,7 @@ elif page == "📚 历史文章":
                 for article in articles:
                     with st.expander(
                         f"📄 {article['title']} "
-                        f"({'✅' if article['status'] == 'completed' else '❌'}) "
+                        f"({'✅' if article.get('status') == 'completed' else '❌'}) "
                         f"[{article['created_at'][:10] if article.get('created_at') else '未知'}]",
                         expanded=False
                     ):
@@ -411,6 +472,7 @@ elif page == "📚 历史文章":
                         st.markdown("### 📋 基本信息")
                         st.markdown(f"**运营目标:** {article.get('user_goal', '无')}")
                         st.markdown(f"**目标受众:** {article.get('target_audience', '无')}")
+                        st.markdown(f"**发布渠道:** {article.get('content_channel', '微信公众号')}")
                         st.markdown(f"**摘要:** {article.get('summary', '无')}")
                         
                         # 操作按钮
@@ -455,9 +517,9 @@ elif page == "📚 历史文章":
                             st.markdown("---")
                             st.markdown("### 📝 文章内容")
                             
-                            # 封面文案
+                            # 封面/首图文案
                             if article.get('cover_text'):
-                                st.info(f"📸 封面文案: {article['cover_text']}")
+                                st.info(f"📸 封面/首图文案: {article['cover_text']}")
                             
                             # 正文
                             st.markdown(article.get('content', '无内容'))
@@ -568,7 +630,7 @@ elif page == "🔄 工作流":
         st.header("📊 工作流图")
         
         st.markdown("""
-        下面的图表展示了AI公众号运营Agent的完整工作流程：
+        下面的图表展示了珠宝电商多渠道内容生成的完整工作流程：
         """)
         
         # 获取并显示工作流图
@@ -581,12 +643,12 @@ elif page == "🔄 工作流":
         st.subheader("📝 节点说明")
         
         nodes_info = [
-            ("🎯 选题生成", "根据运营目标生成选题建议", "#2563EB"),
-            ("📋 大纲规划", "根据选题生成文章结构", "#7C3AED"),
-            ("✍️ 文章写作", "根据大纲生成完整内容", "#059669"),
-            ("📰 标题优化", "生成吸引人的标题", "#D97706"),
-            ("✅ 内容审核", "审核内容合规性和质量", "#DC2626"),
-            ("🎉 最终处理", "生成摘要和封面文案", "#0891B2")
+            ("🎯 选题生成", "根据珠宝电商运营目标生成种草选题", "#1E3A5F"),
+            ("📋 大纲规划", "规划产品故事与选购指南结构", "#7C3AED"),
+            ("✍️ 文章写作", "按渠道风格生成珠宝电商内容", "#059669"),
+            ("📰 标题优化", "生成符合渠道规范的吸睛标题", "#D97706"),
+            ("✅ 内容审核", "审核广告法合规与材质描述准确性", "#DC2626"),
+            ("🎉 最终处理", "生成摘要和封面/首图文案", "#0891B2")
         ]
         
         cols = st.columns(2)
@@ -643,7 +705,7 @@ elif page == "🔄 工作流":
                     with cols[i % 3]:
                         status_color = {
                             "pending": "#E2E8F0",
-                            "active": "#2563EB",
+                            "active": "#1E3A5F",
                             "completed": "#10B981",
                             "failed": "#DC2626"
                         }.get(node_info["status"], "#E2E8F0")
@@ -813,13 +875,14 @@ elif page == "⚙️ 设置":
     
     default_style = st.selectbox(
         "默认内容风格",
-        ["轻松活泼", "专业深度", "故事叙述", "干货教程"],
-        help="创建文章时的默认内容风格"
+        CONTENT_STYLE_OPTIONS,
+        help="轻松活泼=轻奢种草；专业深度=材质科普；故事叙述=品牌情感；干货教程=选购保养指南",
+        key="settings_default_style",
     )
     
     default_audience = st.text_input(
         "默认目标受众",
-        value="大学生群体",
+        value=settings.DEFAULT_TARGET_AUDIENCE,
         help="创建文章时的默认目标受众"
     )
     
@@ -841,9 +904,9 @@ elif page == "⚙️ 设置":
 # 页脚
 # ========================================
 st.markdown("---")
-st.markdown("""
+st.markdown(f"""
 <div style='text-align: center; color: #64748B; padding: 2rem 0;'>
-    <p>© 2024 AI公众号运营Agent | Powered by LangGraph & LangChain</p>
+    <p>© 2024 {settings.APP_NAME} | Powered by LangGraph & LangChain</p>
     <p style='font-size: 0.875rem; margin-top: 0.5rem;'>基于Impeccable Design Language构建</p>
 </div>
 """, unsafe_allow_html=True)

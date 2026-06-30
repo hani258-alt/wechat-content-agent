@@ -3,12 +3,30 @@ LLM客户端封装模块
 提供统一的LLM调用接口，支持多种模型提供商
 """
 
+import json
 import os
+import time
 from typing import Any, Dict, Optional, List
 from openai import OpenAI
 from loguru import logger
 
 from backend.config import settings
+
+# #region agent log
+def _debug_log(location: str, message: str, data: dict, hypothesis_id: str) -> None:
+    try:
+        with open("debug-82812b.log", "a", encoding="utf-8") as f:
+            f.write(json.dumps({
+                "sessionId": "82812b",
+                "location": location,
+                "message": message,
+                "data": data,
+                "timestamp": int(time.time() * 1000),
+                "hypothesisId": hypothesis_id,
+            }, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+# #endregion
 
 
 class LLMClient:
@@ -21,11 +39,65 @@ class LLMClient:
         """
         初始化LLM客户端
         """
-        # 创建OpenAI客户端
-        self.client = OpenAI(
-            api_key=settings.OPENAI_API_KEY,
-            base_url=settings.OPENAI_API_BASE
+        # 移除可能存在的代理环境变量，避免openai库尝试传递proxies参数
+        # Docker环境中可能自动设置了HTTP_PROXY/HTTPS_PROXY，导致openai库尝试传递proxies参数
+        env_vars_to_unset = ['HTTP_PROXY', 'HTTPS_PROXY', 'http_proxy', 'https_proxy', 'ALL_PROXY', 'all_proxy']
+        proxy_before = {k: os.environ[k] for k in env_vars_to_unset if k in os.environ}
+        for env_var in env_vars_to_unset:
+            if env_var in os.environ:
+                del os.environ[env_var]
+        proxy_after = {k: os.environ[k] for k in env_vars_to_unset if k in os.environ}
+
+        # #region agent log
+        import importlib.metadata as _meta
+        _debug_log(
+            "llm_client.py:__init__",
+            "env and package versions before OpenAI init",
+            {
+                "proxy_before": proxy_before,
+                "proxy_after": proxy_after,
+                "openai_version": _meta.version("openai"),
+                "httpx_version": _meta.version("httpx"),
+            },
+            "A",
         )
+        # #endregion
+
+        # 创建OpenAI客户端配置
+        client_kwargs = {
+            "api_key": settings.OPENAI_API_KEY,
+            "base_url": settings.OPENAI_API_BASE
+        }
+
+        # #region agent log
+        _debug_log(
+            "llm_client.py:__init__",
+            "client_kwargs before OpenAI()",
+            {"keys": list(client_kwargs.keys())},
+            "C",
+        )
+        # #endregion
+
+        try:
+            self.client = OpenAI(**client_kwargs)
+            # #region agent log
+            _debug_log(
+                "llm_client.py:__init__",
+                "OpenAI client initialized successfully",
+                {},
+                "B",
+            )
+            # #endregion
+        except TypeError as e:
+            # #region agent log
+            _debug_log(
+                "llm_client.py:__init__",
+                "OpenAI init TypeError",
+                {"error": str(e), "httpx_version": _meta.version("httpx")},
+                "B",
+            )
+            # #endregion
+            raise
         self.model_name = settings.OPENAI_MODEL_NAME
         logger.info(f"LLM客户端已初始化，使用模型: {self.model_name}")
 
@@ -124,30 +196,11 @@ class LLMClient:
         Returns:
             Dict[str, Any]: 解析后的JSON数据
         """
-        import json
-        import re
-
         messages = [{"role": "user", "content": prompt}]
         response = self.chat_completion(messages, model, temperature, max_tokens, **kwargs)
         
         try:
-            # 尝试解析JSON
-            content = response["content"]
-            
-            # 尝试用正则表达式提取JSON代码块
-            # 处理格式: ```json ... ```
-            json_match = re.search(r'```json\s*([\s\S]*?)\s*```', content)
-            if json_match:
-                content = json_match.group(1)
-            else:
-                # 如果没有找到代码块标记，尝试提取第一个完整的JSON对象
-                # 查找第一个 { 到最后一个 }
-                brace_start = content.find('{')
-                brace_end = content.rfind('}')
-                if brace_start != -1 and brace_end != -1 and brace_start < brace_end:
-                    content = content[brace_start:brace_end+1]
-            
-            return json.loads(content.strip())
+            return self._parse_json_response(response["content"])
         except json.JSONDecodeError as e:
             logger.error(f"JSON解析失败: {str(e)}")
             logger.error(f"原始响应: {response['content']}")
@@ -155,6 +208,43 @@ class LLMClient:
         except Exception as e:
             logger.error(f"JSON生成失败: {str(e)}")
             raise
+
+    def _parse_json_response(self, content: str) -> Dict[str, Any]:
+        """
+        从LLM响应中解析第一个完整JSON对象。
+
+        兼容模型在JSON前后添加说明文字、Markdown代码块，或在说明文字中包含示例花括号的情况。
+        """
+        import re
+
+        decoder = json.JSONDecoder()
+        candidates = []
+
+        # 优先解析Markdown代码块中的内容，兼容 ```json / ```JSON / 普通代码块。
+        for match in re.finditer(r"```\s*(?:json|JSON)?\s*([\s\S]*?)\s*```", content):
+            candidates.append(match.group(1).strip())
+
+        candidates.append(content.strip())
+
+        for candidate in candidates:
+            try:
+                parsed = json.loads(candidate)
+                if isinstance(parsed, dict):
+                    return parsed
+            except json.JSONDecodeError:
+                pass
+
+            for index, char in enumerate(candidate):
+                if char != "{":
+                    continue
+                try:
+                    parsed, _ = decoder.raw_decode(candidate[index:])
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(parsed, dict):
+                    return parsed
+
+        raise json.JSONDecodeError("No valid JSON object found", content, 0)
 
     def get_embedding(
         self,

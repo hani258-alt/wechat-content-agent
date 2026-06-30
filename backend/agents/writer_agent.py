@@ -62,6 +62,7 @@ class WriterAgent(BaseAgent):
             outline=format_json(outline),
             target_audience=target_audience,
             content_style=content_style,
+            content_channel=state.get("content_channel", "微信公众号"),
             domain=state.get("domain", ""),
             skill_level=state.get("skill_level", "入门"),
             revision_feedback=review_feedback

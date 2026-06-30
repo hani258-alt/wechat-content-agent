@@ -9,6 +9,10 @@ from pathlib import Path
 # 添加项目根目录到Python路径
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+from backend.bootstrap import add_local_site_packages
+
+add_local_site_packages()
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from loguru import logger
@@ -19,7 +23,7 @@ from backend.config import settings
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
-    description="基于LangGraph的AI公众号运营Agent系统"
+    description="基于LangGraph的AI珠宝电商多渠道内容生成系统"
 )
 
 # 配置CORS中间件

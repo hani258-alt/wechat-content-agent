@@ -1,5 +1,5 @@
 """
-AI公众号运营Agent - 前端模块
+AI珠宝电商内容Agent - 前端模块
 使用Streamlit构建Web界面
 """
 

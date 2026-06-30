@@ -3,8 +3,68 @@ LangGraph工作流图定义
 构建完整的Agent工作流状态图
 """
 
-from langgraph.graph import StateGraph, END
-from langgraph.checkpoint.sqlite import SqliteSaver
+import json
+import sys
+import time
+
+# #region agent log
+def _debug_log(location: str, message: str, data: dict, hypothesis_id: str, run_id: str = "pre-fix") -> None:
+    payload = json.dumps({
+        "sessionId": "58c89c",
+        "runId": run_id,
+        "location": location,
+        "message": message,
+        "data": data,
+        "timestamp": int(time.time() * 1000),
+        "hypothesisId": hypothesis_id,
+    }, ensure_ascii=False) + "\n"
+    for log_path in ("debug-58c89c.log",):
+        try:
+            with open(log_path, "a", encoding="utf-8") as f:
+                f.write(payload)
+        except Exception:
+            pass
+    try:
+        from backend.config import settings as _settings
+        data_log = _settings.DATA_DIR / "debug-58c89c.log"
+        with open(data_log, "a", encoding="utf-8") as f:
+            f.write(payload)
+    except Exception:
+        pass
+# #endregion
+
+try:
+    from langgraph.graph import StateGraph, END
+    # #region agent log
+    import importlib.metadata as _meta
+    _debug_log(
+        "graph.py:import",
+        "langgraph imported successfully",
+        {
+            "python": sys.version.split()[0],
+            "pydantic": _meta.version("pydantic"),
+            "langsmith": _meta.version("langsmith"),
+            "langgraph": _meta.version("langgraph"),
+        },
+        "A",
+    )
+    # #endregion
+except TypeError as e:
+    # #region agent log
+    import importlib.metadata as _meta
+    _debug_log(
+        "graph.py:import",
+        "langgraph import TypeError",
+        {
+            "error": str(e),
+            "python": sys.version.split()[0],
+            "pydantic": _meta.version("pydantic"),
+            "langsmith": _meta.version("langsmith"),
+        },
+        "A",
+    )
+    # #endregion
+    raise
 
 from backend.workflow.state import WorkflowState
 from backend.workflow.nodes import (
@@ -150,9 +210,41 @@ def compile_workflow(with_checkpoint: bool = True) -> StateGraph:
     if with_checkpoint:
         # 创建SQLite检查点存储
         checkpoint_path = str(settings.DATA_DIR / "workflow_checkpoints.db")
-        # 使用 InMemorySaver 替代 SQLite，避免线程安全问题
-        from langgraph.checkpoint.memory import InMemorySaver
-        checkpoint = InMemorySaver()
+        # #region agent log
+        import importlib.metadata as _meta
+        import langgraph.checkpoint.memory as _mem_mod
+        _mem_exports = [x for x in dir(_mem_mod) if not x.startswith("_")]
+        _debug_log(
+            "graph.py:compile_workflow",
+            "checkpoint import attempt",
+            {
+                "langgraph_version": _meta.version("langgraph"),
+                "python": sys.version.split()[0],
+                "memory_exports": _mem_exports,
+                "has_InMemorySaver": hasattr(_mem_mod, "InMemorySaver"),
+                "has_MemorySaver": hasattr(_mem_mod, "MemorySaver"),
+                "with_checkpoint": with_checkpoint,
+            },
+            "A",
+        )
+        # #endregion
+        # 使用内存检查点替代 SQLite，避免线程安全问题
+        # langgraph>=0.2 为 InMemorySaver，0.0.x 为 MemorySaver
+        saver_class_name = "InMemorySaver"
+        try:
+            from langgraph.checkpoint.memory import InMemorySaver as MemoryCheckpoint
+        except ImportError:
+            from langgraph.checkpoint.memory import MemorySaver as MemoryCheckpoint
+            saver_class_name = "MemorySaver"
+        checkpoint = MemoryCheckpoint()
+        # #region agent log
+        _debug_log(
+            "graph.py:compile_workflow",
+            "memory checkpoint created",
+            {"saver_class": saver_class_name},
+            "A",
+        )
+        # #endregion
         app = workflow.compile(checkpointer=checkpoint)
         logger.info(f"工作流已编译，使用内存检查点")
     else:

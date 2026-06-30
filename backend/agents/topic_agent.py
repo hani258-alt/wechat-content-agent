@@ -38,6 +38,7 @@ class TopicAgent(BaseAgent):
         user_goal = state.get("user_goal", "")
         target_audience = state.get("target_audience", "")
         content_style = state.get("content_style", "")
+        content_channel = state.get("content_channel", "微信公众号")
 
         if not user_goal:
             error_msg = "缺少用户目标"
@@ -49,7 +50,8 @@ class TopicAgent(BaseAgent):
             "topic_generation_basic",
             user_goal=user_goal,
             target_audience=target_audience,
-            content_style=content_style
+            content_style=content_style,
+            content_channel=content_channel
         )
 
         # 调用LLM

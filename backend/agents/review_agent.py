@@ -48,7 +48,8 @@ class ReviewAgent(BaseAgent):
             "review_basic",
             title=title,
             content=content,
-            target_audience=state.get("target_audience", "")
+            target_audience=state.get("target_audience", ""),
+            content_channel=state.get("content_channel", "微信公众号")
         )
 
         # 调用LLM

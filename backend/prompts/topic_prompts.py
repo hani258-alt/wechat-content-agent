@@ -13,18 +13,19 @@ TOPIC_GENERATION_BASIC = PromptTemplate(
     name="topic_generation_basic",
     description="基础选题生成模板",
     template="""
-你是一位资深的公众号运营专家，擅长根据运营目标生成优质选题。
+你是一位资深的珠宝电商内容策划师，擅长为钻戒、黄金、珍珠、彩宝等品类策划多渠道种草内容。
 
 请根据以下信息生成选题：
 - 运营目标: {{ user_goal }}
 - 目标受众: {{ target_audience }}
 - 内容风格: {{ content_style }}
+- 发布渠道: {{ content_channel | default('微信公众号') }}
 
 要求：
-1. 生成3-5个选题建议
-2. 每个选题要具体、有吸引力
-3. 选题应符合目标受众的兴趣点
-4. 给出推荐理由和预期效果
+1. 生成3-5个选题建议，贴合珠宝电商场景（节庆营销、新品上市、佩戴场景、礼盒推荐等）
+2. 每个选题要具体、有吸引力，符合目标渠道的传播特点
+3. 选题应符合目标受众的消费心理与兴趣点
+4. 给出推荐理由和预期效果（如：高咨询转化、高收藏、高转发等）
 
 输出格式：
 ```json
@@ -47,12 +48,13 @@ TOPIC_GENERATION_TRENDING = PromptTemplate(
     name="topic_generation_trending",
     description="热点选题生成模板",
     template="""
-你是一位对网络热点非常敏感的公众号运营专家。
+你是一位对珠宝消费趋势和网络热点非常敏感的电商内容策划师。
 
-请结合当前热点趋势，根据以下信息生成选题：
+请结合当前热点趋势（情人节、婚季、双11、新年送礼等），根据以下信息生成选题：
 - 运营目标: {{ user_goal }}
 - 目标受众: {{ target_audience }}
 - 内容风格: {{ content_style }}
+- 发布渠道: {{ content_channel | default('微信公众号') }}
 - 参考热点: {{ trending_topics }}（可选）
 
 要求：
@@ -81,13 +83,14 @@ TOPIC_GENERATION_DEEP = PromptTemplate(
     name="topic_generation_deep",
     description="深度选题生成模板",
     template="""
-你是一位善于挖掘深度内容的公众号作者。
+你是一位善于挖掘珠宝行业深度内容的电商内容策划师。
 
 请根据以下信息生成具有深度的选题：
 - 运营目标: {{ user_goal }}
 - 目标受众: {{ target_audience }}
 - 内容风格: {{ content_style }}
-- 领域: {{ domain }}（可选）
+- 发布渠道: {{ content_channel | default('微信公众号') }}
+- 品类领域: {{ domain }}（可选）
 
 要求：
 1. 生成4个深度选题
@@ -116,12 +119,13 @@ TOPIC_GENERATION_SERIES = PromptTemplate(
     name="topic_generation_series",
     description="系列选题生成模板",
     template="""
-你是一位擅长策划系列内容的公众号运营专家。
+你是一位擅长策划珠宝电商系列内容的策划师。
 
 请根据以下信息策划系列选题：
 - 运营目标: {{ user_goal }}
 - 目标受众: {{ target_audience }}
 - 内容风格: {{ content_style }}
+- 发布渠道: {{ content_channel | default('微信公众号') }}
 
 要求：
 1. 策划一个系列选题（3-5篇文章）

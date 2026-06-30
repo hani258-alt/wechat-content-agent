@@ -7,6 +7,12 @@ from pathlib import Path
 # 添加项目根目录到路径
 sys.path.insert(0, str(Path(__file__).parent))
 
+from backend.bootstrap import add_local_site_packages
+from backend.console import configure_console
+
+add_local_site_packages()
+configure_console()
+
 from backend.workflow.graph import compile_workflow, execute_workflow
 from backend.workflow.state import create_initial_state
 

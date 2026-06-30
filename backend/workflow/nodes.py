@@ -222,7 +222,7 @@ def review_agent_node(state: Dict[str, Any]) -> Dict[str, Any]:
 def finalize_agent_node(state: Dict[str, Any]) -> Dict[str, Any]:
     """
     最终处理节点
-    生成摘要和封面文案，完成任务
+    生成摘要和封面/首图文案，完成任务
 
     Args:
         state: 当前工作流状态

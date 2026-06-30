@@ -38,6 +38,7 @@ class OutlineAgent(BaseAgent):
         selected_topic = state.get("selected_topic", "")
         target_audience = state.get("target_audience", "")
         content_style = state.get("content_style", "")
+        content_channel = state.get("content_channel", "微信公众号")
 
         if not selected_topic:
             error_msg = "缺少选题"
@@ -49,7 +50,8 @@ class OutlineAgent(BaseAgent):
             "outline_generation_basic",
             selected_topic=selected_topic,
             target_audience=target_audience,
-            content_style=content_style
+            content_style=content_style,
+            content_channel=content_channel
         )
 
         # 调用LLM

@@ -10,6 +10,12 @@ from pathlib import Path
 # 添加项目根目录到Python路径
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+from backend.bootstrap import add_local_site_packages
+from backend.console import configure_console
+
+add_local_site_packages()
+configure_console()
+
 
 def install_dependencies():
     """安装项目依赖"""
@@ -46,7 +52,7 @@ def run_frontend():
 def main():
     """主函数"""
     print("=" * 60)
-    print("AI公众号运营Agent - 开发环境启动")
+    print("AI珠宝电商内容Agent - 开发环境启动")
     print("=" * 60)
     print("\n请选择操作：")
     print("1. 安装依赖")

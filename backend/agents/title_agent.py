@@ -51,7 +51,8 @@ class TitleAgent(BaseAgent):
             "title_optimization_basic",
             original_title=selected_topic,
             content_summary=content_summary,
-            target_audience=state.get("target_audience", "")
+            target_audience=state.get("target_audience", ""),
+            content_channel=state.get("content_channel", "微信公众号")
         )
 
         # 调用LLM

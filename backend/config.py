@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     # ========================================
     # 应用配置
     # ========================================
-    APP_NAME: str = os.getenv("APP_NAME", "AI公众号运营Agent")
+    APP_NAME: str = os.getenv("APP_NAME", "AI珠宝电商内容Agent")
     APP_VERSION: str = os.getenv("APP_VERSION", "1.0.0")
     DEBUG: bool = os.getenv("DEBUG", "True").lower() == "true"
 
@@ -58,7 +58,7 @@ class Settings(BaseSettings):
     # ========================================
     MAX_REVISION_COUNT: int = int(os.getenv("MAX_REVISION_COUNT", "3"))
     DEFAULT_CONTENT_STYLE: str = os.getenv("DEFAULT_CONTENT_STYLE", "轻松活泼")
-    DEFAULT_TARGET_AUDIENCE: str = os.getenv("DEFAULT_TARGET_AUDIENCE", "大学生群体")
+    DEFAULT_TARGET_AUDIENCE: str = os.getenv("DEFAULT_TARGET_AUDIENCE", "25-40岁轻奢珠宝消费者")
 
     # ========================================
     # 项目路径配置

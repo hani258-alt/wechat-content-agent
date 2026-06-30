@@ -50,7 +50,7 @@ def render_workflow_diagram():
     st.header("📊 工作流图")
     
     st.markdown("""
-    下面的图表展示了AI公众号运营Agent的完整工作流程：
+    下面的图表展示了珠宝电商多渠道内容生成的完整工作流程：
     """)
     
     # 获取工作流图
@@ -65,12 +65,12 @@ def render_workflow_diagram():
     st.subheader("📝 节点说明")
     
     nodes_info = [
-        ("🎯 选题生成", "根据运营目标生成选题建议", "#2563EB"),
-        ("📋 大纲规划", "根据选题生成文章结构", "#7C3AED"),
-        ("✍️ 文章写作", "根据大纲生成完整内容", "#059669"),
-        ("📰 标题优化", "生成吸引人的标题", "#D97706"),
-        ("✅ 内容审核", "审核内容合规性和质量", "#DC2626"),
-        ("🎉 最终处理", "生成摘要和封面文案", "#0891B2")
+        ("🎯 选题生成", "根据珠宝电商运营目标生成种草选题", "#1E3A5F"),
+        ("📋 大纲规划", "规划产品故事与选购指南结构", "#7C3AED"),
+        ("✍️ 文章写作", "按渠道风格生成珠宝电商内容", "#059669"),
+        ("📰 标题优化", "生成符合渠道规范的吸睛标题", "#D97706"),
+        ("✅ 内容审核", "审核广告法合规与材质描述准确性", "#DC2626"),
+        ("🎉 最终处理", "生成摘要和封面/首图文案", "#0891B2")
     ]
     
     for name, desc, color in nodes_info:
@@ -132,7 +132,7 @@ def render_execution_status():
             with cols[i % 3]:
                 status_color = {
                     "pending": "#E2E8F0",
-                    "active": "#2563EB",
+                    "active": "#1E3A5F",
                     "completed": "#10B981",
                     "failed": "#DC2626"
                 }.get(node_info["status"], "#E2E8F0")
@@ -326,7 +326,7 @@ def render_state_summary():
         
         if latest_article.get("cover_text"):
             st.markdown("---")
-            st.subheader("📸 封面文案")
+            st.subheader("📸 封面/首图文案")
             st.info(latest_article["cover_text"])
     
     except Exception as e:

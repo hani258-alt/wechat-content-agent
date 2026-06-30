@@ -1,14 +1,14 @@
 [theme]
 # ========================================
-# AI公众号运营Agent - 主题配置
+# AI珠宝电商内容Agent - 主题配置
 # 基于Impeccable Design Language
 # ========================================
 
 # ========================================
 # 颜色系统
 # ========================================
-# 主色调 - 深蓝色系，专业且现代
-primaryColor = "#2563EB"
+# 主色调 - 深海军蓝，轻奢专业
+primaryColor = "#1E3A5F"
 
 # 背景色 - 柔和的灰白色
 backgroundColor = "#F8FAFC"
@@ -19,8 +19,8 @@ secondaryBackgroundColor = "#FFFFFF"
 # 文本颜色 - 深灰色，确保可读性
 textColor = "#1E293B"
 
-# 链接颜色 - 与主色调一致
-linkColor = "#2563EB"
+# 链接颜色 - 金色点缀
+linkColor = "#B8860B"
 
 # 链接下划线
 linkUnderline = true

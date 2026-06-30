@@ -181,7 +181,7 @@ def test_services():
 def run_all_tests():
     """运行所有测试"""
     print("=" * 60)
-    print("🧪 AI公众号运营Agent - 测试套件")
+    print("🧪 AI珠宝电商内容Agent - 测试套件")
     print("=" * 60)
     
     tests = [

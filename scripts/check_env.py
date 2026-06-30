@@ -9,6 +9,12 @@ from pathlib import Path
 # 添加项目根目录到Python路径
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+from backend.bootstrap import add_local_site_packages
+from backend.console import configure_console
+
+add_local_site_packages()
+configure_console()
+
 
 def check_python_version():
     """检查Python版本"""
@@ -152,7 +158,7 @@ def check_prompts():
 def run_all_checks():
     """运行所有检查"""
     print("=" * 60)
-    print("🔍 AI公众号运营Agent - 环境检查")
+    print("🔍 AI珠宝电商内容Agent - 环境检查")
     print("=" * 60)
     
     results = []
