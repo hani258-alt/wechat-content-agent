@@ -42,4 +42,4 @@ RUN mkdir -p data logs
 EXPOSE 8501
 
 # 设置启动命令（使用虚拟环境中的Python）
-CMD ["/app/venv/bin/streamlit", "run", "frontend/app.py"]
+CMD ["/app/venv/bin/streamlit", "run", "frontend/app.py", "--server.address=0.0.0.0", "--server.port=8501"]

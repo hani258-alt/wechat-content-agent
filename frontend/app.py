@@ -99,7 +99,7 @@ with st.sidebar:
         "导航",
         ["🏠 首页", "📝 创建文章", "📚 历史文章", "🔄 工作流", "⚙️ 设置"],
         label_visibility="collapsed",
-        key="sidebar_nav",
+        key="sidebar_nav_v2",
     )
     
     st.markdown("---")
@@ -249,14 +249,14 @@ elif page == "📝 创建文章":
                 "发布渠道",
                 CONTENT_CHANNEL_OPTIONS,
                 help="选择内容发布的渠道，将影响文案结构与语气",
-                key="create_content_channel",
+                key="create_content_channel_v2",
             )
             
             content_style = st.selectbox(
                 "内容风格",
                 CONTENT_STYLE_OPTIONS,
                 help="轻松活泼=轻奢种草；专业深度=材质科普；故事叙述=品牌情感；干货教程=选购保养指南",
-                key="create_content_style",
+                key="create_content_style_v2",
             )
             
             domain = st.text_input(
@@ -418,14 +418,14 @@ elif page == "📚 历史文章":
                 "每页数量",
                 PAGE_SIZE_OPTIONS,
                 index=1,
-                key="history_page_size",
+                key="history_page_size_v2",
             ))
         
         with col3:
             status_filter = st.selectbox(
                 "状态",
                 STATUS_FILTER_OPTIONS,
-                key="history_status_filter",
+                key="history_status_filter_v2",
             )
         
         # 从数据库获取文章列表
@@ -877,7 +877,7 @@ elif page == "⚙️ 设置":
         "默认内容风格",
         CONTENT_STYLE_OPTIONS,
         help="轻松活泼=轻奢种草；专业深度=材质科普；故事叙述=品牌情感；干货教程=选购保养指南",
-        key="settings_default_style",
+        key="settings_default_style_v2",
     )
     
     default_audience = st.text_input(
